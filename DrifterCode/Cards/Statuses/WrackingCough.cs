@@ -25,7 +25,7 @@ public class WrackingCough() : DrifterCard(-1,
 
     protected override async Task OnTurnEndInHand(PlayerChoiceContext choiceContext)
     {
-        await CreatureCmd.LoseMaxHp(choiceContext, Owner.Creature, DynamicVars.MaxHp.BaseValue, true);
+        await CreatureCmd.LoseMaxHp(choiceContext, Owner.Creature, DynamicVars.MaxHp.BaseValue, this);
         CombatManager.Instance.History.Add(
             CombatState,
             new JudgmentEntry(

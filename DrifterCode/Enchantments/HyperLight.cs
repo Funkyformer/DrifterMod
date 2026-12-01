@@ -1,31 +1,40 @@
 ﻿using BaseLib.Abstracts;
+using BaseLib.Extensions;
 using Drifter.DrifterCode.Character;
+using Drifter.DrifterCode.Hooks;
+using Drifter.DrifterCode.Patches;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 
 namespace Drifter.DrifterCode.Enchantments;
 
-public class HyperLight : CustomEnchantmentModel
+public class HyperLight : CustomEnchantmentModel, IAfterCostModified
 {
     public override bool CanEnchant(CardModel card) => 
         CustomResources<ChargeResource>.CanonicalCost(card) <= 0 
-        && card.EnergyCost.Canonical != 0;
+        && card.EnergyCost.GetWithModifiers(CostModifiers.None) != 0;
 
     public override bool ShowAmount => false;
-
+    
     protected override void OnEnchant()
     {
-        Card.EnergyCost.AddThisCombat(0);
-        CustomResources<ChargeResource>.SetCanonicalCost(Card, 3 * Card.EnergyCost.GetWithModifiers(CostModifiers.None));
+        HyperLightEnchantmentPatches._readingModifiedEnergy = true;
+        CustomResources<ChargeResource>.SetCanonicalCost(Card, 3 * Card.EnergyCost.GetWithModifiers(CostModifiers.All));
+        CustomResources<ChargeResource>.Cost(Card).SetCustomBaseCost(3 * Card.EnergyCost.GetWithModifiers(CostModifiers.All));
+        HyperLightEnchantmentPatches._readingModifiedEnergy = false;
     }
 
-    public override void RecalculateValues()
+    public Task AfterCostModified(CardModel card)
     {
-        if (HasCard)
-        {
-            var newCost = (int)Math.Floor((decimal)Card.EnergyCost.GetWithModifiers(CostModifiers.None)) * 3;
-            MainFile.Logger.Warn(newCost.ToString());
-            CustomResources<ChargeResource>.SetCanonicalCost(Card, newCost);
-        }
+        MainFile.Logger.Warn("AfterCostModified");
+        if (card != Card)
+            return Task.CompletedTask;
+        HyperLightEnchantmentPatches._readingModifiedEnergy = true;
+        CustomResources<ChargeResource>.Cost(Card).SetCustomBaseCost(3 * Card.EnergyCost.GetWithModifiers(CostModifiers.All));
+        HyperLightEnchantmentPatches._readingModifiedEnergy = false;
+        return Task.CompletedTask;
     }
 }

@@ -1,4 +1,5 @@
-﻿using Drifter.DrifterCode.DynamicVars;
+﻿using Drifter.DrifterCode.Character;
+using Drifter.DrifterCode.DynamicVars;
 using Drifter.DrifterCode.Powers.Uncommons;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Commands.Builders;
@@ -24,7 +25,8 @@ public class Stunlock() : ModularCard(0,
         AttackContext? attackContext = null,
         IEnumerable<DamageResult>? damageResults = null)
     {
-        await CreatureCmd.TriggerAnim(Owner.Creature, "attack", 200);
+        await DrifterAnimations.PlayAnimations(Owner.Creature, DrifterAnimations.PistolPreHolder,
+            DrifterAnimations.PistolHolder, DrifterAnimations.PistolVfx(play.Target, Owner));
         damageResults =
             await CreatureCmd.Damage(choiceContext, play.Target, DynamicVars.Damage, Owner.Creature, this, play);
         attackContext.AddHit(damageResults);

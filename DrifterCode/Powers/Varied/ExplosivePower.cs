@@ -20,7 +20,6 @@ namespace Drifter.DrifterCode.Powers.Varied;
 
 public class ExplosivePower() : DrifterPower, IHasSecondAmount
 {
-
     public override PowerType Type =>
         PowerType.Debuff;
 
@@ -42,7 +41,6 @@ public class ExplosivePower() : DrifterPower, IHasSecondAmount
     public override Task AfterApplied(Creature? applier, CardModel? cardSource)
     {
         Applier = applier;
-        _oldApplier = applier;
         _state = Owner.CombatState;
         _position = NCombatRoom.Instance.GetCreatureNode(Owner).VfxSpawnPosition;
         return Task.CompletedTask;
@@ -51,6 +49,8 @@ public class ExplosivePower() : DrifterPower, IHasSecondAmount
     public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result, ValueProp props,
         Creature? dealer, CardModel? cardSource)
     {
+        if (!Owner.Powers.Any(power => ReferenceEquals(power, this)))
+            return;
         if (target != Owner || dealer != Applier)
             return;
 
@@ -70,7 +70,6 @@ public class ExplosivePower() : DrifterPower, IHasSecondAmount
     {
         IReadOnlyList<Creature> targets = _state.HittableEnemies;
         var boom = NSpecialGrenadeVfx.Create(_position);
-        NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(boom);
         IEnumerable<DamageResult> damageResults =
             await CreatureCmd.Damage(
                 new ThrowingPlayerChoiceContext(),
@@ -80,6 +79,7 @@ public class ExplosivePower() : DrifterPower, IHasSecondAmount
                 Applier,
                 null,
                 null);
+        NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(boom);
         await DrifterHooks.AfterExplosiveRemoved(_state, new ThrowingPlayerChoiceContext(), Applier!, Owner, this);
     }
 

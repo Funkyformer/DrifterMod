@@ -1,6 +1,7 @@
 ﻿using BaseLib.Abstracts;
 using BaseLib.Utils;
 using Drifter.DrifterCode.Character;
+using Drifter.DrifterCode.Extensions;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -24,7 +25,7 @@ public class Shrapnel : DrifterCard
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CommonActions.CardAttack(this, play).Execute(choiceContext);
+        await CommonActions.CardAttack(this, play).WithDrifterAnims(DrifterAnimations.ShotgunPreHolder).WithDrifterVfx(DrifterAnimations.ShotgunVfx(Owner), DrifterAnimations.ShotgunHolder).Execute(choiceContext);
     }
 
     protected override void OnUpgrade()

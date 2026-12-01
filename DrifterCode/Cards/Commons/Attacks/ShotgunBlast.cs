@@ -29,7 +29,7 @@ public class ShotgunBlast : DrifterCard
     {
         ArgumentNullException.ThrowIfNull(play.Target);
         await CommonActions.CardAttack(this, play).WithDrifterAnims(DrifterAnimations.ShotgunPreHolder)
-            .WithDrifterVfx(() => NShotgunBlastVfx.Create(Owner.Creature), DrifterAnimations.ShotgunHolder).Execute(choiceContext);
+            .WithDrifterVfx(DrifterAnimations.ShotgunVfx(Owner), DrifterAnimations.ShotgunHolder).Execute(choiceContext);
     }
 
     protected override void OnUpgrade()

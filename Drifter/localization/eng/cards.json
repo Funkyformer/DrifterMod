@@ -22,7 +22,7 @@
   "DRIFTER-CHAIN_DASH.title": "Chain Dash",
   "DRIFTER-CHARGED_STRIKE.description": "Deal {Damage:diff()} damage.\nGain {Charge:chargeIcon()}.",
   "DRIFTER-CHARGED_STRIKE.title": "Charged Strike",
-  "DRIFTER-CONCEALED_CARRY.description": "Gain {VigorPower:diff()}.\n{Fabricate:[green]Fabricate+[/green]|[gold]Fabricate[/gold]}",
+  "DRIFTER-CONCEALED_CARRY.description": "Gain {VigorPower:diff()} [gold]Vigor[/gold].\n{Fabricate:[green]Fabricate+[/green]|[gold]Fabricate[/gold]}",
   "DRIFTER-CONCEALED_CARRY.title": "Concealed Carry",
   "DRIFTER-CONVERSION.description": "Whenever [gold]Explosive[/gold] is removed from an enemy, gain {Conversion:chargeIcon()}.",
   "DRIFTER-CONVERSION.title": "Conversion",

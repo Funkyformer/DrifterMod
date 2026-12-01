@@ -24,6 +24,13 @@ public static class DrifterHooks
         }
     }
 
+    public static Task AfterCostModified(
+        ICombatState combatState,
+        CardModel? card)
+    {
+        return Dispatch<IAfterCostModified>(combatState, new ThrowingPlayerChoiceContext(), model => model.AfterCostModified(card));
+    }
+
     public static Task AfterExplosiveRemoved(
         ICombatState combatState, 
         PlayerChoiceContext choiceContext, 
