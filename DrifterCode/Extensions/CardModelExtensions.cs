@@ -31,6 +31,6 @@ public static class CardModelExtensions
 
     public static bool ShouldGlowGreen(this CardModel card)
     {
-        return card.Keywords.Contains(DrifterEnums.Blade) && card.Owner.PlayerCombatState != null && DrifterSpireFields.Plinking.Get(card.Owner.PlayerCombatState);
+        return card.Keywords.Contains(DrifterEnums.Blade) && card.Owner.PlayerCombatState != null && DrifterSpireFields.Plinking.Get(card.Owner.PlayerCombatState) || card.Keywords.Contains(DrifterEnums.Gun) && card.Owner.PlayerCombatState != null && !DrifterSpireFields.Plinking.Get(card.Owner.PlayerCombatState);
     }
 }
