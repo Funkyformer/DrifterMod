@@ -21,20 +21,18 @@ public class HyperLight : CustomEnchantmentModel, IAfterCostModified
     
     protected override void OnEnchant()
     {
-        HyperLightEnchantmentPatches._readingModifiedEnergy = true;
+        // HyperLightEnchantmentPatches._readingModifiedEnergy = true;
         CustomResources<ChargeResource>.SetCanonicalCost(Card, 3 * Card.EnergyCost.GetWithModifiers(CostModifiers.All));
-        CustomResources<ChargeResource>.Cost(Card).SetCustomBaseCost(3 * Card.EnergyCost.GetWithModifiers(CostModifiers.All));
-        HyperLightEnchantmentPatches._readingModifiedEnergy = false;
+        // CustomResources<ChargeResource>.Cost(Card).SetCustomBaseCost(3 * Card.EnergyCost.GetWithModifiers(CostModifiers.All));
+        // HyperLightEnchantmentPatches._readingModifiedEnergy = false;
     }
 
-    public Task AfterCostModified(CardModel card)
+    public Task AfterCostModified(CardModel? card)
     {
-        MainFile.Logger.Warn("AfterCostModified");
+        // MainFile.Logger.Warn("AfterCostModified");
         if (card != Card)
             return Task.CompletedTask;
-        HyperLightEnchantmentPatches._readingModifiedEnergy = true;
         CustomResources<ChargeResource>.Cost(Card).SetCustomBaseCost(3 * Card.EnergyCost.GetWithModifiers(CostModifiers.All));
-        HyperLightEnchantmentPatches._readingModifiedEnergy = false;
         return Task.CompletedTask;
     }
 }

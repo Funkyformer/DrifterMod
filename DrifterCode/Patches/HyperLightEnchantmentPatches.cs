@@ -44,7 +44,7 @@ public static class HyperLightEnchantmentPatches
         
         static void Postfix(CardEnergyCost __instance)
         {
-            DrifterHooks.AfterCostModified(__instance._card.CombatState, __instance._card);
+            // DrifterHooks.AfterCostModified(__instance._card.CombatState, __instance._card);
         }
     }
     
@@ -68,20 +68,20 @@ public static class HyperLightEnchantmentPatches
     
     // Trigger AfterCostModified for global modifiers
     [HarmonyPatch]
-    public class ModifyEnergyCostInCombatPatch
+    public class TryModifyEnergyCostInCombatPatch
     {
         static IEnumerable<MethodBase> TargetMethods()
         {
-            var modifyMethod = typeof(AbstractModel).GetMethod("TryModifyEnergyCostInCombat");
+            var modifyMethod = typeof(PowerModel).GetMethod("TryModifyEnergyCostInCombat");
             yield return modifyMethod;
 
             foreach (var type in AccessTools.AllTypes()
-                         .Where(t => t.IsSubclassOf(typeof(AbstractModel)) && !t.IsAbstract))
+                         .Where(t => t.IsSubclassOf(typeof(PowerModel)) && !t.IsAbstract))
             {
                 var method = type.GetMethod("TryModifyEnergyCostInCombat",
                     BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
 
-                if (method != null && method.DeclaringType != typeof(AbstractModel))
+                if (method != null && method.DeclaringType != typeof(PowerModel))
                     yield return method;
             }
         }
@@ -91,7 +91,6 @@ public static class HyperLightEnchantmentPatches
             DrifterHooks.AfterCostModified(card.CombatState, card);
         }
     }
-
 }
 
     // [HarmonyPatch(typeof(CustomResourceCost<ChargeResource>), nameof(CustomResourceCost<ChargeResource>.Canonical), MethodType.Getter)]
