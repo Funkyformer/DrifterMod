@@ -24,6 +24,37 @@ public static class DrifterHooks
         }
     }
 
+    public static int ModifyJudgmentAmount(
+        ICombatState combatState,
+        int cards,
+        Player player)
+    {
+        var modAmount = cards;
+        foreach (var listener in combatState.IterateHookListeners().OfType<IModifyJudgmentAmount>())
+        {
+            modAmount += listener.ModifyJudgmentAmount(cards, player);
+        }
+        return modAmount;
+    }
+    
+    public static Task BeforeJudgment(
+        ICombatState combatState,
+        PlayerChoiceContext choiceContext,
+        Player player,
+        int count)
+    {
+        return Dispatch<IBeforeJudgment>(combatState, choiceContext, model => model.BeforeJudgment(choiceContext, player, count));
+    }
+
+    public static Task AfterJudgment(
+        ICombatState combatState,
+        PlayerChoiceContext choiceContext,
+        Player player,
+        int count)
+    {
+        return Dispatch<IAfterJudgment>(combatState, choiceContext, model => model.AfterJudgment(choiceContext, player, count));
+    }
+
     public static Task AfterExplosiveRemoved(
         ICombatState combatState, 
         PlayerChoiceContext choiceContext, 

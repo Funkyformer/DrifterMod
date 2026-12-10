@@ -22,7 +22,7 @@ public class Armory() : DrifterCard(2, CardType.Skill,
     {
         foreach (var player in CombatState.Players)
         {
-            var card = await FabricateCmd.Fabricate(CombatState, choiceContext, player, player, DynamicVars[FabricateVar.Key]);
+            var card = await FabricateCmd.Fabricate(CombatState, choiceContext, Owner, player, DynamicVars[FabricateVar.Key]);
             if (card is null) 
                 return;
             var cost = CustomResources<ChargeResource>.Cost(card).GetWithModifiers(CostModifiers.None);

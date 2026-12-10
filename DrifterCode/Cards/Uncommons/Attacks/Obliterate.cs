@@ -23,7 +23,7 @@ public class Obliterate() : DrifterCard(2, CardType.Attack,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await JudgmentCmd.Judgment(play.Card.CombatState, choiceContext, this, DynamicVars[JudgmentVar.Key].BaseValue, Owner);
+        await JudgmentCmd.Judgment(play.Card.CombatState, choiceContext, this, DynamicVars[JudgmentVar.Key].IntValue, Owner);
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
     }
 

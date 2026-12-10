@@ -1,5 +1,8 @@
-﻿using BaseLib.Extensions;
+﻿using BaseLib.Utils;
+using Drifter.DrifterCode.Cards;
+using Drifter.DrifterCode.Character;
 using Drifter.DrifterCode.Powers.Uncommons;
+using Drifter.DrifterCode.Powers.Varied;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -8,24 +11,25 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
 namespace Drifter.DrifterCode.Cards.Uncommons.Powers;
 
-public class CoveringFire() : DrifterCard(1,
+public class TwinnedFuses() : DrifterCard(1,
     CardType.Power, CardRarity.Uncommon,
     TargetType.AnyAlly)
 {
+    protected override IEnumerable<DynamicVar> CanonicalVars => [];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [];
     public override CardMultiplayerConstraint MultiplayerConstraint => CardMultiplayerConstraint.MultiplayerOnly;
-
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<CoveringFirePower>(2)];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await PowerCmd.Apply<CoveringFirePower>(choiceContext, play.Target, DynamicVars.Power<CoveringFirePower>().BaseValue, Owner.Creature, this);
+        if (play.Target is null) return;
+        await PowerCmd.Apply<TwinnedFusesPower>(choiceContext, play.Target, 1, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Power<CoveringFirePower>().UpgradeValueBy(1);
+        AddKeyword(CardKeyword.Innate);
     }
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.Static(StaticHoverTip.Block), HoverTipFactory.FromKeyword(DrifterEnums.Gun), HoverTipFactory.Static(DrifterEnums.ModularStatic)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<ExplosivePower>()];
 }

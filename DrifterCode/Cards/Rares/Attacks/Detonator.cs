@@ -24,7 +24,7 @@ public class Detonator() : DrifterCard(1,
         if (!play.Target.IsAlive)
             return;
         // var powers = play.Target.Powers.Where(p => p.Applier == Owner.Creature && p.);
-        var powers = play.Target.GetPowerInstances<ExplosivePower>().Where(p => p.Applier == Owner.Creature);
+        var powers = play.Target.GetPowerInstances<ExplosivePower>().Where(p => p.IsApplier(Owner.Creature));
         if (IsUpgraded)
         {
             await PowerCmd.Remove(powers.MaxBy(p => p.Amount));

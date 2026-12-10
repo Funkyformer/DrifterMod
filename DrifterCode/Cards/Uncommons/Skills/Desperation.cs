@@ -22,14 +22,13 @@ public class Desperation() : DrifterCard(0,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await JudgmentCmd.Judgment(CombatState, choiceContext, this, DynamicVars[JudgmentVar.Key].BaseValue,
+        await JudgmentCmd.Judgment(CombatState, choiceContext, this, DynamicVars[JudgmentVar.Key].IntValue,
             Owner);
         await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.BaseValue, Owner);
         await PlayerCmd.GainEnergy(DynamicVars.Energy.BaseValue, Owner);
         DynamicVars.Cards.BaseValue++;
         DynamicVars[JudgmentVar.Key].BaseValue++;
         DynamicVars.Energy.BaseValue++;
-        EnergyCost.AddThisCombat(1);
     }
 
     protected override void OnUpgrade()

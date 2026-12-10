@@ -11,7 +11,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Drifter.DrifterCode.Powers.Uncommons;
 
-public class CoveringFirePower() : DrifterPower, IAfterModularRepeat
+public class GotYourBackPower() : DrifterPower, IAfterModularRepeat
 {
     public override PowerType Type =>
         PowerType.Buff;

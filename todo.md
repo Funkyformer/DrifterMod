@@ -1,0 +1,5 @@
+﻿- add in a card that scales permanently when losing max hp
+- add more interactions with Fabricate
+- coop card for allies generating charge
+- possible rework for Last Rest
+- common judgment card?

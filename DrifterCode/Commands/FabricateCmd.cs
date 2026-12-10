@@ -45,6 +45,7 @@ public static class FabricateCmd
                 combatState, 
                 new FabricateEntry(
                     creator.Creature, 
+                    recipient.Creature,
                     card, 
                     combatState.RoundNumber,
                     creator.Creature.Side, 

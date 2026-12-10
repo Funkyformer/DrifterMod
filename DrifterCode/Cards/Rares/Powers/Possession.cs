@@ -22,7 +22,7 @@ public class Possession() : DrifterCard(2,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await JudgmentCmd.Judgment(CombatState, choiceContext, this, DynamicVars[JudgmentVar.Key].BaseValue,
+        await JudgmentCmd.Judgment(CombatState, choiceContext, this, DynamicVars[JudgmentVar.Key].IntValue,
             Owner);
         
         await PowerCmd.Apply<PossessionPower>(choiceContext, Owner.Creature, DynamicVars.Power<PossessionPower>().BaseValue, Owner.Creature, this);

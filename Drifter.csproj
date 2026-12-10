@@ -76,6 +76,7 @@
       <Content Include="Changelogs\**" />
       <Content Include="LICENSE" />
       <Content Include="project.godot" />
+      <Content Include="todo.md" />
     </ItemGroup>
 
     <Target Name="CheckDependencyPaths">

@@ -59,7 +59,7 @@ public abstract class ModularCard : DrifterCard
     protected sealed override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         if (DynamicVars.ContainsKey(JudgmentVar.Key))
-            await JudgmentCmd.Judgment(CombatState, choiceContext, this, DynamicVars[JudgmentVar.Key].BaseValue, Owner);
+            await JudgmentCmd.Judgment(CombatState, choiceContext, this, DynamicVars[JudgmentVar.Key].IntValue, Owner);
         var attackContext = _doesDamage ? await AttackCommand.CreateContextAsync(CombatState, choiceContext, cardPlay) : null;
         IEnumerable<DamageResult> damageResults = [];
         int numRepeats = (int)(CustomResources<ChargeResource>.Cost(this).ResolveXValue() /

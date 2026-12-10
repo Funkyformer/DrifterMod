@@ -27,7 +27,7 @@ public class TickPower() : DrifterPower
         for (int i = 0; i < Amount; i++)
         {
             foreach (Creature hittableEnemy in CombatState.HittableEnemies.Where(
-                c => c.GetPowerInstances<ExplosivePower>().Any(p => p.Applier == Owner)))
+                c => c.GetPowerInstances<ExplosivePower>().Any(p => p.IsApplier(Owner))))
             {
                 IEnumerable<DamageResult> damage = await CreatureCmd.Damage(choiceContext, hittableEnemy, DynamicVars.Damage, Owner,
                     null, null);

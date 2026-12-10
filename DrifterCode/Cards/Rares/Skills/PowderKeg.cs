@@ -1,7 +1,4 @@
-﻿using BaseLib.Utils;
-using Drifter.DrifterCode.Cards;
-using Drifter.DrifterCode.Character;
-using Drifter.DrifterCode.Powers.Varied;
+﻿using Drifter.DrifterCode.Powers.Varied;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -15,20 +12,25 @@ public class PowderKeg() : DrifterCard(2,
     TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new ("Explosive1", 11),
-        new ("Explosive2", 9),
-        new ("Explosive3", 7),
-        new ("Explosive4", 5)];
+        new ("Explosive1", 17),
+        new ("Explosive2", 16),
+        new ("Explosive3", 15)];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
+        if (play.Target is null) return;
         await PowerCmd.Apply<ExplosivePower>(choiceContext, play.Target, DynamicVars["Explosive1"].BaseValue, Owner.Creature, this);
         await PowerCmd.Apply<ExplosivePower>(choiceContext, play.Target, DynamicVars["Explosive2"].BaseValue, Owner.Creature, this);
         await PowerCmd.Apply<ExplosivePower>(choiceContext, play.Target, DynamicVars["Explosive3"].BaseValue, Owner.Creature, this);
-        if (IsUpgraded)
-            await PowerCmd.Apply<ExplosivePower>(choiceContext, play.Target, DynamicVars["Explosive4"].BaseValue, Owner.Creature, this);
+    }
+
+    protected override void OnUpgrade()
+    {
+        DynamicVars["Explosive1"].UpgradeValueBy(-4);
+        DynamicVars["Explosive2"].UpgradeValueBy(-4);
+        DynamicVars["Explosive3"].UpgradeValueBy(-4);
     }
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<ExplosivePower>()];

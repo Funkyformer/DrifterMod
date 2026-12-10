@@ -21,34 +21,32 @@ public class GearbitCrate() : DrifterRelic
     public override RelicRarity Rarity =>
         RelicRarity.Uncommon;
 
-    public override int DisplayAmount => this.RoomsCompleted % this.DynamicVars[_roomsKey].IntValue;
+    public override int DisplayAmount => RoomsCompleted % DynamicVars[_roomsKey].IntValue;
 
     public override bool ShowCounter => true;
 
     [SavedProperty]
     public int RoomsCompleted
     {
-        get => this._roomsCompleted;
+        get => _roomsCompleted;
         set
         {
             AssertMutable();
-            this._roomsCompleted = value;
-            this.InvokeDisplayAmountChanged();
+            _roomsCompleted = value;
+            InvokeDisplayAmountChanged();
         }
     }
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar(_roomsKey, 4)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new (_roomsKey, 4)];
 
     public override Task AfterRoomEntered(AbstractRoom room)
     {
-        if (this.Owner.RunState.BaseRoom != room) return Task.CompletedTask;
-        this.RoomsCompleted++;
-        if (this.RoomsCompleted % this.DynamicVars[_roomsKey].IntValue == 0)
-        {
-            this.Flash();
-            CardModel card = this.Owner.RunState.Rng.Niche.NextItem<CardModel>(PileType.Deck.GetPile(this.Owner).Cards.Where<CardModel>((Func<CardModel, bool>) (c => c.IsUpgradable)));
-            if (card != null) CardCmd.Upgrade(card);
-        }
+        if (Owner.RunState.BaseRoom != room) return Task.CompletedTask;
+        RoomsCompleted++;
+        if (RoomsCompleted % DynamicVars[_roomsKey].IntValue != 0) return Task.CompletedTask;
+        Flash();
+        var card = Owner.RunState.Rng.Niche.NextItem(PileType.Deck.GetPile(Owner).Cards.Where(c => c.IsUpgradable));
+        if (card != null) CardCmd.Upgrade(card);
 
         return Task.CompletedTask;
     }

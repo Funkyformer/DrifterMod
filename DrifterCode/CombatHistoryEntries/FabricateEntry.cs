@@ -7,13 +7,14 @@ using MegaCrit.Sts2.Core.Models;
 namespace Drifter.DrifterCode.CombatHistoryEntries;
 
 public class FabricateEntry(
-    Creature actor,
+    Creature creator,
+    Creature recipient,
     CardModel cardFabricated,
     int roundNumber,
     CombatSide currentSide,
     CombatHistory history,
     IEnumerable<Player> players)
-    : CombatHistoryEntry(actor, roundNumber, currentSide, history, players)
+    : CombatHistoryEntry(recipient, roundNumber, currentSide, history, players)
 {
     public CardModel CardFabricated { get; } = cardFabricated;
 

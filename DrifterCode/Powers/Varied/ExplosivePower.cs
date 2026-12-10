@@ -27,7 +27,6 @@ public class ExplosivePower() : DrifterPower, IHasSecondAmount
         PowerStackType.Counter;
 
     private ICombatState _state;
-    private Creature? _oldApplier;
 
     private Vector2 _position;
     
@@ -51,7 +50,7 @@ public class ExplosivePower() : DrifterPower, IHasSecondAmount
     {
         if (!Owner.Powers.Any(power => ReferenceEquals(power, this)))
             return;
-        if (target != Owner || dealer != Applier)
+        if (target != Owner || !IsApplier(dealer))
             return;
 
         switch (cardSource)
@@ -64,6 +63,11 @@ public class ExplosivePower() : DrifterPower, IHasSecondAmount
                 await PowerCmd.Decrement(this);
                 break;
         }
+    }
+
+    public bool IsApplier(Creature? creature)
+    {
+        return creature != null && (creature == Applier || creature.GetPowerInstances<TwinnedFusesPower>().Any(p => p.Applier == Applier));
     }
 
     public override async Task AfterRemoved(Creature oldOwner)

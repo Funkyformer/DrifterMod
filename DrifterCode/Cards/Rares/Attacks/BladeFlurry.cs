@@ -14,13 +14,7 @@ public class BladeFlurry() : DrifterCard(2,
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new CalculationBaseVar(6),
-        new ExtraDamageVar(2),
-        new CalculatedDamageVar(ValueProp.Move).WithMultiplier(
-            (card, target) => Math.Min(CombatManager.Instance.History.CardPlaysFinished.Count(
-                hist => 
-                    hist.HappenedThisTurn(card.CombatState) 
-                    && hist.CardPlay.Card == card),2))
+        new DamageVar(7, ValueProp.Move)
     ];
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [DrifterEnums.Blade];
@@ -43,7 +37,7 @@ public class BladeFlurry() : DrifterCard(2,
 
     protected override void OnUpgrade()
     {
-        DynamicVars.ExtraDamage.UpgradeValueBy(1);
+        DynamicVars.Damage.UpgradeValueBy(2);
     }
 
     private int PlaysThisTurn(CardModel card) => CombatManager.Instance.History.CardPlaysFinished.Count(hist =>
